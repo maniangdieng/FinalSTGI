@@ -28,13 +28,18 @@ export const RemoveBgSidebar = ({
   const selectedObject = editor?.selectedObjects[0];
 
   const isImageObject = selectedObject?.type === "image";
-  const imageSrc = isImageObject ? selectedObject?._element?.currentSrc || selectedObject?.getElement()?.currentSrc : null;
+  const imageSrc = isImageObject
+    ? selectedObject?._element?.currentSrc ||
+      selectedObject?.getElement()?.currentSrc
+    : null;
 
   const [backgroundColor, setBackgroundColor] = useState("#FFFFFF"); // Couleur par défaut : blanc
 
   const onRemoveBg = () => {
     if (!editor || !imageSrc || !editor.canvas) {
-      console.error("No editor, image, or canvas available for background removal");
+      console.error(
+        "No editor, image, or canvas available for background removal"
+      );
       return;
     }
 

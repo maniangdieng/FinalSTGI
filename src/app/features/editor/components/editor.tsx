@@ -154,7 +154,10 @@ export const Editor = () => {
           );
         }
       } catch (fallbackError) {
-        console.error("Erreur lors de la requête POST (fallback):", fallbackError);
+        console.error(
+          "Erreur lors de la requête POST (fallback):",
+          fallbackError
+        );
       }
     }
   };
@@ -242,7 +245,6 @@ export const Editor = () => {
             activeTool={activeTool}
             onChangeActiveTool={onChangeActiveTool}
           />
-          
         </Suspense>
         <main className="bg-muted flex-1 overflow-auto relative flex flex-col">
           <Toolbar
